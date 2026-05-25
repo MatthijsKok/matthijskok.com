@@ -46,36 +46,42 @@ h1 {
 
 .bio {
   grid-area: bio;
-  padding: 0.5rem;
+  padding: 1em;
   container-type: inline-size;
+  white-space: nowrap;
 
-  > :where(p, .icon) {
-    font-size: min(4rem, calc(100cqi / 11));
+  > :where(p, nav) {
+    font-size: clamp(1.75rem, calc(100cqi / 11), 4rem);
   }
 }
 
-.icon {
-  color: inherit;
-  text-decoration: none;
-  display: inline-block;
+nav {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
   padding-block-start: 0.33em;
-  padding-inline-end: 0.5em;
 
-  svg {
-    height: 1em;
-    width: 1em;
-    fill: currentColor;
-    transition:
-      transform 250ms ease-in-out,
-      color 250ms ease-in-out;
+  a {
+    color: inherit;
+    text-decoration: none;
 
-    @media (prefers-reduced-motion: reduce) {
-      transition: none;
+    svg {
+      display: block;
+      height: 1em;
+      width: 1em;
+      fill: currentColor;
+      transition:
+        transform 250ms ease-in-out,
+        color 250ms ease-in-out;
+
+      @media (prefers-reduced-motion: reduce) {
+        transition: none;
+      }
     }
-  }
 
-  &:where(:hover, :focus-visible) > svg {
-    color: var(--underline);
-    transform: scale(1.1);
+    &:where(:hover, :focus-visible) > svg {
+      color: var(--underline);
+      transform: scale(1.1);
+    }
   }
 }
