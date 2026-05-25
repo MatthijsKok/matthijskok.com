@@ -35,5 +35,14 @@
         }
       ]
     }
+  },
+  "context_servers": {
+    "playwright": {
+      "command": "pnx",
+      "args": [
+        "@playwright/mcp@latest",
+        "--allowed-origins=http://localhost:5173"
+      ]
+    }
   }
 }

@@ -4,8 +4,6 @@
   --bg: #212121;
   --text: #fff;
   --underline: #ffb703;
-  --name-size: 19.5svh;
-  /*--name-rail: calc(var(--name-size) * 1.25);*/
 
   @media (prefers-color-scheme: light) {
     --bg: #fff;
@@ -32,19 +30,17 @@ main {
   color: var(--text);
   display: grid;
   grid-template-columns: minmax(0, 1fr) max-content;
-  /*grid-template-columns: minmax(0, 1fr) var(--name-rail);*/
   grid-template-areas: "bio name";
 }
 
-.name {
+h1 {
   grid-area: name;
   writing-mode: vertical-lr;
   font-weight: 300;
-  font-size: var(--name-size);
+  font-size: 19.5svh;
   line-height: 0.8;
   text-decoration: underline var(--underline) solid 0.1em;
   text-underline-offset: 0.15em;
-  /*text-decoration-skip-ink: none;*/
   padding-block-start: 0.35em;
 }
 
@@ -52,11 +48,8 @@ main {
   grid-area: bio;
   padding: 0.5rem;
   container-type: inline-size;
-  /*font-size: min(4em, calc((100vw - var(--name-size) * 1.25) / 11));*/
 
   > :where(p, .icon) {
-    /*font-size: min(4em, calc((100vw - var(--name-size) * 1.25) / 11));*/
-    /*font-size: min(4rem, calc((100cqi - (var(--name-size) * 0.35)) / 11));*/
     font-size: min(4rem, calc(100cqi / 11));
   }
 }
