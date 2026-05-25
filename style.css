@@ -25,21 +25,26 @@ body {
 
 main {
   height: 100svh;
-  width: 100vw;
-  overflow: hidden;
+  width: 100%;
+  overflow: clip;
   background-color: var(--bg);
   color: var(--text);
-  display: flex;
+  /*display: flex;*/
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content;
+  grid-template-areas: "bio name";
 }
 
 .bio {
-  flex: 1;
+  grid-area: bio;
+  /*flex: 1;*/
   padding: 0.5em;
   font-size: min(4em, calc((100vw - var(--name-size) * 1.25) / 11));
 }
 
 .name {
-  position: relative;
+  /*position: relative;*/
+  grid-area: name;
   writing-mode: vertical-lr;
   font-weight: 300;
   font-size: var(--name-size);
